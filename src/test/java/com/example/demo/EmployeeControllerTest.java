@@ -195,4 +195,18 @@ public class EmployeeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.activestatus").value(false));
     }
+
+    @Test
+    void should_throw_exception_when_get_non_exist_employees() throws Exception {
+        mockMvc.perform(get("/employees/1")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void should_throw_exception_when_delete_non_exist_employees() throws Exception {
+        mockMvc.perform(delete("/employees/1")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+    }
 }
