@@ -61,16 +61,12 @@ public class CompanyControllerTest {
 
     @Test
     void should_return_company_when_get_id_found() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        Company company = companyService.createCompany(spring);
-
-        MockHttpServletRequestBuilder request = get("/companies/" + company.getId())
-                        .contentType(MediaType.APPLICATION_JSON);
-        mockMvc.perform(request)
+        createSpring();
+        mockMvc.perform(get("/companies/1")
+                        .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(company.getId()))
-                .andExpect(jsonPath("$.name").value(company.getName()));
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.name").value("Spring"));
     }
 
     @Test
