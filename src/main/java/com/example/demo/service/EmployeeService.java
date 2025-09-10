@@ -40,6 +40,7 @@ public class EmployeeService {
         if (employee.getAge()>=30 && employee.getSalary()<20000){
             throw new InvalidAgeEmployeeException("Employee salary is too low for age: " + employee.getAge());
         }
+        employee.setActivestatus(true);
         return employeeRepository.createEmployee(employee);
     }
 
@@ -53,7 +54,13 @@ public class EmployeeService {
     }
 
     public void deleteEmployee(@PathVariable int id) {
-        employeeRepository.deleteEmployee(id);
+        Employee found = getEmployeeById(id);
+        if(found==null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+        }
+        found.setActivestatus(false);
+        employeeRepository.updateEmployee(id,found);
+//        employeeRepository.deleteEmployee(id);
     }
 
 }

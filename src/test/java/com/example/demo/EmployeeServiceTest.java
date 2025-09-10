@@ -49,4 +49,11 @@ public class EmployeeServiceTest {
         });
     }
 
+    @Test
+    void should_update_active_status_when_create_employee() {
+        Employee employee = new Employee("Tom", 20, "MALE", 5000.0);
+        when(employeeRepository.createEmployee(any(Employee.class))).thenReturn(employee);
+        Employee employeeResult = employeeService.createEmployee(employee);
+        assertEquals(employeeResult.getActivestatus(), employee.getActivestatus());
+    }
 }

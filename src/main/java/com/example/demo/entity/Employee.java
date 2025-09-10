@@ -7,8 +7,16 @@ public class Employee {
     private String gender;
     private Double salary;
 
-    public Employee() {
+
+    private boolean activestatus;
+
+    public boolean getActivestatus() {
+        return activestatus;
     }
+    public void setActivestatus(boolean activestatus) {
+        this.activestatus = activestatus;
+    }
+
 
     public Employee(String name, Integer age, String gender, Double salary) {
         this.name = name;
@@ -47,4 +55,6 @@ public class Employee {
     public void setSalary(double salary) {
         this.salary = salary;
     }
+
+
 }
