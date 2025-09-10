@@ -1,12 +1,11 @@
 package com.example.demo.repository;
 
 import com.example.demo.entity.Company;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.server.ResponseStatusException;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,11 +59,6 @@ public class CompanyRepository {
                 break;
             }
         }
-        if (found != null) {
-            companies.remove(found);
-            return;
-        }
-        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
     }
 
     public void empty() {
