@@ -9,6 +9,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.web.server.ResponseStatusException;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
@@ -66,4 +67,26 @@ public class EmployeeServiceTest {
         verify(employeeRepository).updateEmployee(eq(1),argThat(e -> e.getActivestatus() == false));
     }
 
+    @Test
+    void should_update_active_status_when_employee_active_status_is_true() {
+        Employee employee = new Employee("Tom", 20, "MALE", 5000.0,true);
+        assertTrue(employee.getActivestatus());
+        Employee updatedEmployee = new Employee("Tom", 25, "MALE", 5000.0,true);
+        when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
+        employeeService.updateEmployee(1, updatedEmployee);
+        verify(employeeRepository).updateEmployee(eq(1),argThat(e -> e.getAge() == 25)
+        );
+    }
+
+    @Test
+    void should_not_update_active_status_when_employee_active_status_is_false() {
+        Employee employee = new Employee("Tom", 20, "MALE", 5000.0,false);
+        assertFalse(employee.getActivestatus());
+        Employee updatedEmployee = new Employee("Tom", 25, "MALE", 5000.0,false);
+        when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
+        assertThrows(ResponseStatusException.class, () -> {
+            employeeService.updateEmployee(1, updatedEmployee);
+        }
+        );
+    }
 }
