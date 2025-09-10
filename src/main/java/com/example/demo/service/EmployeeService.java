@@ -26,11 +26,12 @@ public class EmployeeService {
 
     public Employee getEmployeeById(@PathVariable int id) {
         Employee employee = employeeRepository.getEmployeeById(id);
-        if (employee == null){
+        if (employee == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
         return employee;
     }
+
     public Employee createEmployee(Employee employee) {
         if (employee.getAge() == null) {
             throw new InvalidAgeEmployeeException("Employee age is null");
@@ -38,7 +39,7 @@ public class EmployeeService {
         if (employee.getAge() < 18 || employee.getAge() > 65) {
             throw new InvalidAgeEmployeeException("Employee age is invalid: " + employee.getAge());
         }
-        if (employee.getAge()>=30 && employee.getSalary()<20000){
+        if (employee.getAge() >= 30 && employee.getSalary() < 20000) {
             throw new InvaliSalaryEmployeeException("Employee salary is too low for age: " + employee.getAge());
         }
         employee.setActivestatus(true);
@@ -51,7 +52,7 @@ public class EmployeeService {
 
     public Employee updateEmployee(@PathVariable int id, @RequestBody Employee updatedEmployee) {
         Employee found = getEmployeeById(id);
-        if(found.getActivestatus()==false){
+        if (found.getActivestatus() == false) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee has already left the company ");
         }
         return employeeRepository.updateEmployee(id, updatedEmployee);
@@ -59,14 +60,14 @@ public class EmployeeService {
 
     public void deleteEmployee(@PathVariable int id) {
         Employee found = getEmployeeById(id);
-        if(found==null){
+        if (found == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
-        if(found.getActivestatus()==false){
+        if (found.getActivestatus() == false) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee has already left the company ");
         }
         found.setActivestatus(false);
-        employeeRepository.updateEmployee(id,found);
+        employeeRepository.updateEmployee(id, found);
 //        employeeRepository.deleteEmployee(id);
     }
 

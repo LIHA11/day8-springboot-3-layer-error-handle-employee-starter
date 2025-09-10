@@ -30,7 +30,7 @@ public class CompanyService {
     }
 
     public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
-      return companyRepository.updateCompany(id, updatedCompany);
+        return companyRepository.updateCompany(id, updatedCompany);
     }
 
     public void deleteCompany(@PathVariable int id) {

@@ -168,6 +168,7 @@ public class EmployeeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(5));
     }
+
     @Test
     void should_set_active_status_ehn_create_employee() throws Exception {
         Gson gson = new Gson();
@@ -185,6 +186,7 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.salary").value(60000))
                 .andExpect(jsonPath("$.activestatus").value(true));
     }
+
     @Test
     void should_set_active_false_when_delete_employee() throws Exception {
         createJohnSmith();

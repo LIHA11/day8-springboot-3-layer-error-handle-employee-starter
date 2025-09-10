@@ -13,7 +13,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResponseStatusException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ResponseException exception(Exception e){
+    public ResponseException exception(Exception e) {
         return new ResponseException(e.getMessage());
     }
 

@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import com.example.demo.entity.Employee;
+import com.example.demo.exception.InvaliSalaryEmployeeException;
 import com.example.demo.exception.InvalidAgeEmployeeException;
 import com.example.demo.repository.EmployeeRepository;
 import com.example.demo.service.EmployeeService;
@@ -45,7 +46,7 @@ public class EmployeeServiceTest {
     void should_throw_exception__when_create_employee_with_age_greater_30_and_salary_less_20000() {
         Employee employee = new Employee("Tom", 33, "MALE", 5000.0);
         when(employeeRepository.createEmployee(any(Employee.class))).thenReturn(employee);
-        assertThrows(InvalidAgeEmployeeException.class, () -> {
+        assertThrows(InvaliSalaryEmployeeException.class, () -> {
             employeeService.createEmployee(employee);
         });
     }
@@ -60,33 +61,33 @@ public class EmployeeServiceTest {
 
     @Test
     void should_update_active_status_false_when_delete_employee() {
-        Employee employee = new Employee("Tom", 20, "MALE", 5000.0,true);
+        Employee employee = new Employee("Tom", 20, "MALE", 5000.0, true);
         assertTrue(employee.getActivestatus());
         when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
         employeeService.deleteEmployee(1);
-        verify(employeeRepository).updateEmployee(eq(1),argThat(e -> e.getActivestatus() == false));
+        verify(employeeRepository).updateEmployee(eq(1), argThat(e -> e.getActivestatus() == false));
     }
 
     @Test
     void should_update_active_status_when_employee_active_status_is_true() {
-        Employee employee = new Employee("Tom", 20, "MALE", 5000.0,true);
+        Employee employee = new Employee("Tom", 20, "MALE", 5000.0, true);
         assertTrue(employee.getActivestatus());
-        Employee updatedEmployee = new Employee("Tom", 25, "MALE", 5000.0,true);
+        Employee updatedEmployee = new Employee("Tom", 25, "MALE", 5000.0, true);
         when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
         employeeService.updateEmployee(1, updatedEmployee);
-        verify(employeeRepository).updateEmployee(eq(1),argThat(e -> e.getAge() == 25)
+        verify(employeeRepository).updateEmployee(eq(1), argThat(e -> e.getAge() == 25)
         );
     }
 
     @Test
     void should_not_update_active_status_when_employee_active_status_is_false() {
-        Employee employee = new Employee("Tom", 20, "MALE", 5000.0,false);
+        Employee employee = new Employee("Tom", 20, "MALE", 5000.0, false);
         assertFalse(employee.getActivestatus());
-        Employee updatedEmployee = new Employee("Tom", 25, "MALE", 5000.0,false);
+        Employee updatedEmployee = new Employee("Tom", 25, "MALE", 5000.0, false);
         when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
         assertThrows(ResponseStatusException.class, () -> {
-            employeeService.updateEmployee(1, updatedEmployee);
-        }
+                    employeeService.updateEmployee(1, updatedEmployee);
+                }
         );
     }
 }

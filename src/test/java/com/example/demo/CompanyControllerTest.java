@@ -43,8 +43,8 @@ public class CompanyControllerTest {
         Gson gson = new Gson();
         String spring = gson.toJson(new Company("Spring"));
         mockMvc.perform(post("/companies")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(spring))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(spring))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.name").value("Spring"));
@@ -75,8 +75,8 @@ public class CompanyControllerTest {
         Gson gson = new Gson();
         String spring2 = gson.toJson(new Company("Spring2"));
         mockMvc.perform(put("/companies/" + 1)
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(spring2))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(spring2))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("Spring2"));
@@ -92,7 +92,7 @@ public class CompanyControllerTest {
 
     @Test
     void should_return_truncated_companies_when_page_size_is_limit() throws Exception {
-        for(int i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             createSpring();
         }
         mockMvc.perform(get("/companies?page=1&size=5")

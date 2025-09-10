@@ -1,5 +1,5 @@
 package com.example.demo.advice;
 
-public record ResponseException (String message) {
+public record ResponseException(String message) {
 
 }
