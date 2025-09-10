@@ -45,7 +45,6 @@ public class EmployeeControllerTest {
 
     @Test
     void should_return_all_employee() throws Exception {
-
         Gson gson = new Gson();
         String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0)).toString();
         String Jane = gson.toJson(new Employee("Jane Doe", 22, "FEMALE", 60000.0)).toString();
@@ -71,44 +70,38 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.gender").value("MALE"))
                 .andExpect(jsonPath("$.salary").value(60000.0));
     }
-//
-//    @Test
-//    void should_return_male_employee_when_employee_found() throws Exception {
-//        Employee expect = employeeController.createEmployee(johnSmith());
-//        employeeController.createEmployee(janeDoe());
-//
-//        mockMvc.perform(get("/employees?gender=male")
-//                        .contentType(MediaType.APPLICATION_JSON))
-//                .andExpect(status().isOk())
-//                .andExpect(jsonPath("$[0].id").value(expect.getId()))
-//                .andExpect(jsonPath("$[0].name").value(expect.getName()))
-//                .andExpect(jsonPath("$[0].age").value(expect.getAge()))
-//                .andExpect(jsonPath("$[0].gender").value(expect.getGender()))
-//                .andExpect(jsonPath("$[0].salary").value(expect.getSalary()));
-//    }
-//
-//    @Test
-//    void should_create_employee() throws Exception {
-//        String requestBody = """
-//                        {
-//                            "name": "John Smith",
-//                            "age": 28,
-//                            "gender": "MALE",
-//                            "salary": 60000
-//                        }
-//                """;
-//
-//        mockMvc.perform(post("/employees")
-//                        .contentType(MediaType.APPLICATION_JSON)
-//                        .content(requestBody))
-//                .andExpect(status().isCreated())
-//                .andExpect(jsonPath("$.id").isNumber())
-//                .andExpect(jsonPath("$.name").value("John Smith"))
-//                .andExpect(jsonPath("$.age").value(28))
-//                .andExpect(jsonPath("$.gender").value("MALE"))
-//                .andExpect(jsonPath("$.salary").value(60000));
-//    }
-//
+
+    @Test
+    void should_return_male_employee_when_employee_found() throws Exception {
+        createJohnSmith();
+
+        mockMvc.perform(get("/employees?gender=male")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].name").value("John Smith"))
+                .andExpect(jsonPath("$[0].age").value(28))
+                .andExpect(jsonPath("$[0].gender").value("MALE"))
+                .andExpect(jsonPath("$[0].salary").value(60000.0));
+    }
+
+    @Test
+    void should_create_employee() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0)).toString();
+
+
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(john))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").isNumber())
+                .andExpect(jsonPath("$.name").value("John Smith"))
+                .andExpect(jsonPath("$.age").value(28))
+                .andExpect(jsonPath("$.gender").value("MALE"))
+                .andExpect(jsonPath("$.salary").value(60000));
+    }
+
 //    @Test
 //    void should_return_200_with_empty_body_when_no_employee() throws Exception {
 //        mockMvc.perform(get("/employees")
@@ -117,7 +110,7 @@ public class EmployeeControllerTest {
 //                .andExpect(status().isOk())
 //                .andExpect(jsonPath("$").isEmpty());
 //    }
-//
+
 //    @Test
 //    void should_return_200_with_employee_list() throws Exception {
 //        Employee expect = employeeController.createEmployee(johnSmith());
