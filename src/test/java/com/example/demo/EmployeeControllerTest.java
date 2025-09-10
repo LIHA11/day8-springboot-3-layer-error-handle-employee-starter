@@ -220,4 +220,14 @@ public class EmployeeControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    @Test
+    void should_throw_exception_when_create_age_greater_than_30_and_salary_less_than_20000() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(new Employee("John Smith", 2, "MALE", 6000.0));
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(john))
+                .andExpect(status().isBadRequest());
+    }
+
 }
