@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.entity.Employee;
+import com.example.demo.exception.InvalidAgeEmployeeException;
 import com.example.demo.repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -29,7 +30,16 @@ public class EmployeeService {
         }
         return employee;
     }
-    public Employee createEmployee( Employee employee) {
+    public Employee createEmployee(Employee employee) {
+        if (employee.getAge() == null) {
+            throw new InvalidAgeEmployeeException("Employee age is null");
+        }
+        if (employee.getAge() < 18 || employee.getAge() > 65) {
+            throw new InvalidAgeEmployeeException("Employee age is invalid: " + employee.getAge());
+        }
+        if (employee.getAge()>=30 && employee.getSalary()<20000){
+            throw new InvalidAgeEmployeeException("Employee salary is too low for age: " + employee.getAge());
+        }
         return employeeRepository.createEmployee(employee);
     }
 
