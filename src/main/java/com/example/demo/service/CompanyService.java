@@ -3,9 +3,11 @@ package com.example.demo.service;
 import com.example.demo.entity.Company;
 import com.example.demo.repository.CompanyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.server.ResponseStatusException;
 
 
 import java.util.List;
@@ -24,7 +26,11 @@ public class CompanyService {
     }
 
     public Company getCompanyById(@PathVariable int id) {
-        return companyRepository.getCompanyById(id);
+        Company found = companyRepository.getCompanyById(id);
+        if (found != null) {
+            return found;
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
     }
 
     public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {

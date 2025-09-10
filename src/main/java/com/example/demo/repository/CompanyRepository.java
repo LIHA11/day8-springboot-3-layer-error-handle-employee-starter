@@ -39,7 +39,7 @@ public class CompanyRepository {
                 return c;
             }
         }
-        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
+        return  null;
     }
 
     public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
