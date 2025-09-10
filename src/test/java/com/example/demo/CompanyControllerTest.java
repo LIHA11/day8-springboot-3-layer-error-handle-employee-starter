@@ -92,18 +92,11 @@ public class CompanyControllerTest {
 
     @Test
     void should_return_truncated_companies_when_page_size_is_limit() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        companyService.createCompany(spring);
-        companyService.createCompany(spring);
-        companyService.createCompany(spring);
-        companyService.createCompany(spring);
-        companyService.createCompany(spring);
-        companyService.createCompany(spring);
-        MockHttpServletRequestBuilder request = get("/companies?page=1&size=5")
-                .contentType(MediaType.APPLICATION_JSON);
-
-        mockMvc.perform(request)
+        for(int i = 0; i < 8; i++) {
+            createSpring();
+        }
+        mockMvc.perform(get("/companies?page=1&size=5")
+                        .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(5));
     }
