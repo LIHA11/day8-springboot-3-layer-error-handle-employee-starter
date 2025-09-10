@@ -32,7 +32,7 @@ public class EmployeeRepository {
         return employees.stream()
                 .filter(employee -> employee.getId() == id)
                 .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id));
+                .orElse(null);
     }
 
     public Employee createEmployee(Employee employee) {
@@ -53,9 +53,6 @@ public class EmployeeRepository {
                 break;
             }
         }
-        if (found == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
-        }
         found.setName(updatedEmployee.getName());
         found.setAge(updatedEmployee.getAge());
         found.setGender(updatedEmployee.getGender());
@@ -70,9 +67,6 @@ public class EmployeeRepository {
                 found = e;
                 break;
             }
-        }
-        if (found == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
         employees.remove(found);
     }
