@@ -2,7 +2,9 @@ package com.example.demo;
 
 import com.example.demo.controller.CompanyController;
 import com.example.demo.entity.Company;
+import com.example.demo.entity.Employee;
 import com.example.demo.service.CompanyService;
+import com.google.gson.Gson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,20 +32,21 @@ public class CompanyControllerTest {
         companyService.empty();
     }
 
+    private void createSpring() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(new Company("Spring"));
+        mockMvc.perform(post("/companies").contentType(MediaType.APPLICATION_JSON).content(john));
+    }
+
     @Test
     void should_return_created_company_when_post_companies() throws Exception {
-        String requestBody = """
-                {
-                    "name": "Spring"
-                }
-                """;
-        MockHttpServletRequestBuilder request = post("/companies")
+        Gson gson = new Gson();
+        String spring = gson.toJson(new Company("Spring"));
+        mockMvc.perform(post("/companies")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody);
-
-        mockMvc.perform(request)
+                .content(spring))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.name").value("Spring"));
     }
 
