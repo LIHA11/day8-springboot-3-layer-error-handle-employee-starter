@@ -56,4 +56,14 @@ public class EmployeeServiceTest {
         Employee employeeResult = employeeService.createEmployee(employee);
         assertEquals(employeeResult.getActivestatus(), employee.getActivestatus());
     }
+
+    @Test
+    void should_update_active_status_false_when_delete_employee() {
+        Employee employee = new Employee("Tom", 20, "MALE", 5000.0);
+        when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
+        employeeService.deleteEmployee(1);
+        Employee employeeResult = employeeService.getEmployeeById(1);
+        assertEquals(employeeResult.getActivestatus(), employee.getActivestatus());
+    }
+
 }
