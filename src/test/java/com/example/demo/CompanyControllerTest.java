@@ -71,22 +71,16 @@ public class CompanyControllerTest {
 
     @Test
     void should_return_company_when_put_with_id_found() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        Company company = companyService.createCompany(spring);
-        String requestBody = """
-                {
-                    "name": "Spring2"
-                }
-                """;
-        MockHttpServletRequestBuilder request = put("/companies/" + company.getId())
+        createSpring();
+        Gson gson = new Gson();
+        String spring2 = gson.toJson(new Company("Spring2"));
+        mockMvc.perform(put("/companies/" + 1)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody);
-
-        mockMvc.perform(request)
+                .content(spring2))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(company.getId()))
+                .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("Spring2"));
+
     }
 
     @Test
