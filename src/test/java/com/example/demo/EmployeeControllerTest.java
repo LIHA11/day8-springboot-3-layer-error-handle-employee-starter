@@ -168,4 +168,31 @@ public class EmployeeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(5));
     }
+    @Test
+    void should_set_active_status_ehn_create_employee() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0));
+
+
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(john))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").isNumber())
+                .andExpect(jsonPath("$.name").value("John Smith"))
+                .andExpect(jsonPath("$.age").value(28))
+                .andExpect(jsonPath("$.gender").value("MALE"))
+                .andExpect(jsonPath("$.salary").value(60000))
+                .andExpect(jsonPath("$.activestatus").value(true));
+    }
+    @Test
+    void should_set_active_false_when_delete_employee() throws Exception {
+        createJohnSmith();
+
+        mockMvc.perform(delete("/employees/" + 1))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/employees/" + 1))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.activestatus").value(false));
+    }
 }

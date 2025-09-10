@@ -15,6 +15,8 @@ public class Employee {
         this.activestatus = activestatus;
     }
 
+    public Employee() {
+    }
 
     public Employee(String name, Integer age, String gender, Double salary) {
         this.name = name;
