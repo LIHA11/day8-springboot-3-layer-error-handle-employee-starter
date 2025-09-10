@@ -10,6 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 @Repository
 public class EmployeeRepository {
@@ -41,5 +42,37 @@ public class EmployeeRepository {
 
     public void empty() {
         employees.clear();
+    }
+
+    public Employee updateEmployee(@PathVariable int id, @RequestBody Employee updatedEmployee) {
+        Employee found = null;
+        for (Employee e : employees) {
+            if (Objects.equals(e.getId(), id)) {
+                found = e;
+                break;
+            }
+        }
+        if (found == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+        }
+        found.setName(updatedEmployee.getName());
+        found.setAge(updatedEmployee.getAge());
+        found.setGender(updatedEmployee.getGender());
+        found.setSalary(updatedEmployee.getSalary());
+        return found;
+    }
+
+    public void deleteEmployee(@PathVariable int id) {
+        Employee found = null;
+        for (Employee e : employees) {
+            if (e.getId() == id) {
+                found = e;
+                break;
+            }
+        }
+        if (found == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+        }
+        employees.remove(found);
     }
 }

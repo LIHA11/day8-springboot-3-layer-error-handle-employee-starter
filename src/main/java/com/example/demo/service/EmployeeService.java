@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class EmployeeService {
@@ -36,5 +37,13 @@ public class EmployeeService {
         employeeRepository.empty();
     }
 
+    public Employee updateEmployee(@PathVariable int id, @RequestBody Employee updatedEmployee) {
+
+        return employeeRepository.updateEmployee(id, updatedEmployee);
+    }
+
+    public void deleteEmployee(@PathVariable int id) {
+        employeeRepository.deleteEmployee(id);
+    }
 
 }
