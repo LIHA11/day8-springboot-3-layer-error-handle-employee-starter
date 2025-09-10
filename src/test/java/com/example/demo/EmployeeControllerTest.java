@@ -26,13 +26,13 @@ public class EmployeeControllerTest {
 
     private void createJohnSmith() throws Exception {
         Gson gson = new Gson();
-        String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0)).toString();
+        String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0));
         mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john));
     }
 
     private void createJaneDoe() throws Exception {
         Gson gson = new Gson();
-        String Jane = gson.toJson(new Employee("Jane Doe", 22, "FEMALE", 60000.0)).toString();
+        String Jane = gson.toJson(new Employee("Jane Doe", 22, "FEMALE", 60000.0));
         mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(Jane));
     }
 
@@ -46,8 +46,8 @@ public class EmployeeControllerTest {
     @Test
     void should_return_all_employee() throws Exception {
         Gson gson = new Gson();
-        String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0)).toString();
-        String Jane = gson.toJson(new Employee("Jane Doe", 22, "FEMALE", 60000.0)).toString();
+        String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0));
+        String Jane = gson.toJson(new Employee("Jane Doe", 22, "FEMALE", 60000.0));
         mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(Jane));
         mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john));
 
@@ -88,7 +88,7 @@ public class EmployeeControllerTest {
     @Test
     void should_create_employee() throws Exception {
         Gson gson = new Gson();
-        String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0)).toString();
+        String john = gson.toJson(new Employee("John Smith", 28, "MALE", 60000.0));
 
 
         mockMvc.perform(post("/employees")
@@ -134,28 +134,23 @@ public class EmployeeControllerTest {
                 .andExpect(status().isNoContent());
     }
 
-//    @Test
-//    void should_status_200_when_update_employee() throws Exception {
-//        Employee expect = employeeController.createEmployee(johnSmith());
-//        String requestBody = """
-//                        {
-//                            "name": "John Smith",
-//                            "age": 29,
-//                            "gender": "MALE",
-//                            "salary": 65000.0
-//                        }
-//                """;
-//
-//        mockMvc.perform(put("/employees/" + expect.getId())
-//                        .contentType(MediaType.APPLICATION_JSON)
-//                        .content(requestBody)
-//                )
-//                .andExpect(status().isOk())
-//                .andExpect(jsonPath("$.id").value(expect.getId()))
-//                .andExpect(jsonPath("$.age").value(29))
-//                .andExpect(jsonPath("$.salary").value(65000.0));
-//    }
-//
+    @Test
+    void should_status_200_when_update_employee() throws Exception {
+        createJohnSmith();
+        Gson gson = new Gson();
+        String john = gson.toJson(new Employee("John Smith", 29, "MALE", 65000.0));
+
+
+        mockMvc.perform(put("/employees/" + 1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(john)
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.age").value(29))
+                .andExpect(jsonPath("$.salary").value(65000.0));
+    }
+
 //    @Test
 //    void should_status_200_and_return_paged_employee_list() throws Exception {
 //        employeeController.createEmployee(johnSmith());
