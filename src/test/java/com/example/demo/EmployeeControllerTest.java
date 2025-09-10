@@ -230,4 +230,13 @@ public class EmployeeControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    @Test
+    void should_throw_exception_when_update_non_exist_employee() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(new Employee("John Smith", 2, "MALE", 6000.0, false));
+        mockMvc.perform(put("/employees/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(john))
+                .andExpect(status().isNotFound());
+    }
 }
