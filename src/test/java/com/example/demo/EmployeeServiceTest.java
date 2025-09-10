@@ -10,9 +10,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(SpringExtension.class)
@@ -59,11 +59,11 @@ public class EmployeeServiceTest {
 
     @Test
     void should_update_active_status_false_when_delete_employee() {
-        Employee employee = new Employee("Tom", 20, "MALE", 5000.0);
+        Employee employee = new Employee("Tom", 20, "MALE", 5000.0,true);
+        assertTrue(employee.getActivestatus());
         when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
         employeeService.deleteEmployee(1);
-        Employee employeeResult = employeeService.getEmployeeById(1);
-        assertEquals(employeeResult.getActivestatus(), employee.getActivestatus());
+        verify(employeeRepository).updateEmployee(eq(1),argThat(e -> e.getActivestatus() == false));
     }
 
 }

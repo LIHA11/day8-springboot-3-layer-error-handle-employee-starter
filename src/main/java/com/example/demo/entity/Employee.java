@@ -6,8 +6,6 @@ public class Employee {
     private Integer age;
     private String gender;
     private Double salary;
-
-
     private boolean activestatus;
 
     public boolean getActivestatus() {
@@ -23,6 +21,14 @@ public class Employee {
         this.age = age;
         this.gender = gender;
         this.salary = salary;
+    }
+
+    public Employee(String name, Integer age, String gender, Double salary,boolean staus) {
+        this.name = name;
+        this.age = age;
+        this.gender = gender;
+        this.salary = salary;
+        this.activestatus = staus;
     }
 
     public Integer getId() {
