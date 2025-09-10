@@ -46,28 +46,16 @@ public class EmployeeRepository {
     }
 
     public Employee updateEmployee(@PathVariable int id, @RequestBody Employee updatedEmployee) {
-        Employee found = null;
-        for (Employee e : employees) {
-            if (Objects.equals(e.getId(), id)) {
-                found = e;
-                break;
-            }
+        Employee found = employees.stream()
+                .filter(e -> Objects.equals(e.getId(), id))
+                .findFirst()
+                .orElse(null);
+        if (found != null) {
+            found.setName(updatedEmployee.getName());
+            found.setAge(updatedEmployee.getAge());
+            found.setGender(updatedEmployee.getGender());
+            found.setSalary(updatedEmployee.getSalary());
         }
-        found.setName(updatedEmployee.getName());
-        found.setAge(updatedEmployee.getAge());
-        found.setGender(updatedEmployee.getGender());
-        found.setSalary(updatedEmployee.getSalary());
         return found;
-    }
-
-    public void deleteEmployee(@PathVariable int id) {
-        Employee found = null;
-        for (Employee e : employees) {
-            if (e.getId() == id) {
-                found = e;
-                break;
-            }
-        }
-        employees.remove(found);
     }
 }
