@@ -3,6 +3,7 @@ package com.example.demo.repository;
 import com.example.demo.entity.Company;
 import com.example.demo.entity.Employee;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
@@ -24,6 +25,11 @@ public class CompanyRepository {
         return companies;
     }
 
+    public Company createCompany(@RequestBody Company company) {
+        company.setId(1);
+        companies.add(company);
+        return company;
+    }
 }
 
 
