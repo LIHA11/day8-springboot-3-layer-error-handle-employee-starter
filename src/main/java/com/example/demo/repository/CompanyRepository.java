@@ -6,9 +6,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class CompanyRepository {
@@ -33,37 +33,29 @@ public class CompanyRepository {
     }
 
     public Company getCompanyById(@PathVariable int id) {
-        for (Company c : companies) {
-            if (c.getId().equals(id)) {
-                return c;
-            }
-        }
-        return  null;
+        return companies.stream()
+                .filter(c -> c.getId().equals(id))
+                .findFirst()
+                .orElse(null);
     }
 
     public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
-        for (Company c : companies) {
-            if (c.getId().equals(id)) {
-                c.setName(updatedCompany.getName());
-                return c;
-            }
+        Optional<Company> optionalCompany = companies.stream()
+                .filter(c -> c.getId().equals(id))
+                .findFirst();
+        if (optionalCompany.isPresent()) {
+            Company c = optionalCompany.get();
+            c.setName(updatedCompany.getName());
+            return c;
         }
         return null;
     }
 
     public void deleteCompany(@PathVariable int id) {
-        Company found = null;
-        for (Company c : companies) {
-            if (c.getId().equals(id)) {
-                found = c;
-                break;
-            }
-        }
+        companies.removeIf(c -> c.getId().equals(id));
     }
 
     public void empty() {
         companies.clear();
     }
 }
-
-
