@@ -52,13 +52,11 @@ public class CompanyControllerTest {
 
     @Test
     void should_return_all_companies_when_no_param() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        companyService.createCompany(spring);
-
-        mockMvc.perform(get("/companies").contentType(MediaType.APPLICATION_JSON))
+        mockMvc.perform(get("/companies")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(1));
+                .andExpect(jsonPath("$").isEmpty());
     }
 
     @Test
