@@ -209,4 +209,15 @@ public class EmployeeControllerTest {
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void should_throw_exception_when_create_age_less_than_18() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(new Employee("John Smith", 2, "MALE", 60000.0));
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(john))
+                .andExpect(status().isBadRequest());
+    }
+
 }
