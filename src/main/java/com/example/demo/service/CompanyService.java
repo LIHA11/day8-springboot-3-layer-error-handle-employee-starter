@@ -36,4 +36,8 @@ public class CompanyService {
     public void deleteCompany(@PathVariable int id) {
         companyRepository.deleteCompany(id);
     }
+
+    public void empty() {
+        companyRepository.empty();
+    }
 }

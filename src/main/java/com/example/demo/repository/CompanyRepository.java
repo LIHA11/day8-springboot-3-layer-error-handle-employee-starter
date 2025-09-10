@@ -68,6 +68,10 @@ public class CompanyRepository {
         }
         throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
     }
+
+    public void empty() {
+        companies.clear();
+    }
 }
 
 

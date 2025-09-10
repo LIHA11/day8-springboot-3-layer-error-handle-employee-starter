@@ -2,6 +2,7 @@ package com.example.demo;
 
 import com.example.demo.controller.CompanyController;
 import com.example.demo.entity.Company;
+import com.example.demo.service.CompanyService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,11 +23,11 @@ public class CompanyControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private CompanyController companyController;
+    private CompanyService companyService;
 
     @BeforeEach
-    void cleanCompanies() {
-        companyController.empty();
+    void setup() throws Exception {
+        companyService.empty();
     }
 
     @Test
@@ -50,7 +51,7 @@ public class CompanyControllerTest {
     void should_return_all_companies_when_no_param() throws Exception {
         Company spring = new Company();
         spring.setName("Spring");
-        companyController.createCompany(spring);
+        companyService.createCompany(spring);
 
         mockMvc.perform(get("/companies").contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
@@ -61,10 +62,10 @@ public class CompanyControllerTest {
     void should_return_company_when_get_id_found() throws Exception {
         Company spring = new Company();
         spring.setName("Spring");
-        Company company = companyController.createCompany(spring);
+        Company company = companyService.createCompany(spring);
 
         MockHttpServletRequestBuilder request = get("/companies/" + company.getId())
-                .contentType(MediaType.APPLICATION_JSON);
+                        .contentType(MediaType.APPLICATION_JSON);
         mockMvc.perform(request)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(company.getId()))
@@ -75,7 +76,7 @@ public class CompanyControllerTest {
     void should_return_company_when_put_with_id_found() throws Exception {
         Company spring = new Company();
         spring.setName("Spring");
-        Company company = companyController.createCompany(spring);
+        Company company = companyService.createCompany(spring);
         String requestBody = """
                 {
                     "name": "Spring2"
@@ -95,7 +96,7 @@ public class CompanyControllerTest {
     void should_return_no_content_when_delete_id_found() throws Exception {
         Company spring = new Company();
         spring.setName("Spring");
-        Company company = companyController.createCompany(spring);
+        Company company = companyService.createCompany(spring);
 
         MockHttpServletRequestBuilder request = delete("/companies/" + company.getId())
                 .contentType(MediaType.APPLICATION_JSON);
@@ -108,12 +109,12 @@ public class CompanyControllerTest {
     void should_return_truncated_companies_when_page_size_is_limit() throws Exception {
         Company spring = new Company();
         spring.setName("Spring");
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
+        companyService.createCompany(spring);
+        companyService.createCompany(spring);
+        companyService.createCompany(spring);
+        companyService.createCompany(spring);
+        companyService.createCompany(spring);
+        companyService.createCompany(spring);
         MockHttpServletRequestBuilder request = get("/companies?page=1&size=5")
                 .contentType(MediaType.APPLICATION_JSON);
 
