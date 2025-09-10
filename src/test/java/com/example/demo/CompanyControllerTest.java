@@ -110,16 +110,11 @@ public class CompanyControllerTest {
 
     @Test
     void should_status_404_when_put_company_by_id_not_found() throws Exception {
-        String requestBody = """
-                {
-                    "name": "Spring2"
-                }
-                """;
-        MockHttpServletRequestBuilder request = put("/companies/999")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody);
-
-        mockMvc.perform(request)
+        Gson gson = new Gson();
+        String spring2 = gson.toJson(new Company("Spring2"));
+        mockMvc.perform(put("/companies/999")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(spring2))
                 .andExpect(status().isNotFound());
     }
 }
