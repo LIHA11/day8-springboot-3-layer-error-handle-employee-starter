@@ -53,6 +53,21 @@ public class CompanyRepository {
         }
         throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
     }
+
+    public void deleteCompany(@PathVariable int id) {
+        Company found = null;
+        for (Company c : companies) {
+            if (c.getId().equals(id)) {
+                found = c;
+                break;
+            }
+        }
+        if (found != null) {
+            companies.remove(found);
+            return;
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
+    }
 }
 
 
