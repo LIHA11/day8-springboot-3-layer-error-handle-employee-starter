@@ -28,4 +28,8 @@ public class CompanyService {
     public Company getCompanyById(@PathVariable int id) {
         return companyRepository.getCompanyById(id);
     }
+
+    public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
+      return companyRepository.updateCompany(id, updatedCompany);
+    }
 }
