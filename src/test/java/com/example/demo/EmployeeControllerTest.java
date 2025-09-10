@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import com.example.demo.entity.Employee;
+import com.example.demo.service.EmployeeService;
 import com.google.gson.Gson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,9 +21,12 @@ public class EmployeeControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    @Autowired
+    private EmployeeService employeeService;
+
     @BeforeEach
     void setup() throws Exception {
-        mockMvc.perform(delete("/employees/all"));
+        employeeService.empty();
     }
 
     private void createJohnSmith() throws Exception {

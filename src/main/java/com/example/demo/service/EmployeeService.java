@@ -32,5 +32,9 @@ public class EmployeeService {
         return employeeRepository.createEmployee(employee);
     }
 
+    public void empty() {
+        employeeRepository.empty();
+    }
+
 
 }

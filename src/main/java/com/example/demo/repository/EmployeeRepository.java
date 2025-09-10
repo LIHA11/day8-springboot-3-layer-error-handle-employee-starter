@@ -38,4 +38,8 @@ public class EmployeeRepository {
         employees.add(employee);
         return employee;
     }
+
+    public void empty() {
+        employees.clear();
+    }
 }
