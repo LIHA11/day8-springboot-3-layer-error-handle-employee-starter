@@ -1,0 +1,29 @@
+package com.example.demo.repository;
+
+import com.example.demo.entity.Company;
+import com.example.demo.entity.Employee;
+import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Repository
+public class CompanyRepository {
+    private final List<Company> companies = new ArrayList<>();
+
+    public List<Company> getCompanies(@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
+        if (page != null && size != null) {
+            int start = (page - 1) * size;
+            int end = Math.min(start + size, companies.size());
+            if (start >= companies.size()) {
+                return new ArrayList<>();
+            }
+            return companies.subList(start, end);
+        }
+        return companies;
+    }
+
+}
+
+
