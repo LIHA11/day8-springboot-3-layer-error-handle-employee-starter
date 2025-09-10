@@ -4,8 +4,11 @@ import com.example.demo.entity.Company;
 import com.example.demo.entity.Employee;
 import com.example.demo.repository.CompanyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -20,5 +23,9 @@ public class CompanyService {
 
     public Company createCompany(@RequestBody Company company) {
         return companyRepository.createCompany(company);
+    }
+
+    public Company getCompanyById(@PathVariable int id) {
+        return companyRepository.getCompanyById(id);
     }
 }
